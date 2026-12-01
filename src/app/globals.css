@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-ink: #12201a;
+  --color-forest: #072a20;
+  --color-charcoal: #0b3226;
+  --color-charcoal-2: #124232;
+  --color-paper: #f4f7f5;
+  --color-line: #e3eae6;
+  --color-muted: #6a7b73;
+  --color-brand: #12a06d;
+  --color-brand-600: #0c855a;
+  --color-brand-50: #e7f6ee;
+  --color-terra: #0d6b4b;
+  --color-ok: #12875a;
+  --color-warn: #c98a12;
+  --color-bad: #c4443f;
+  --font-sans: var(--font-jakarta), var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
+}
+
+:root { color-scheme: light; }
+html, body { background: var(--color-forest); color: var(--color-ink); font-family: var(--font-sans); }
+html[dir="rtl"] body { font-family: var(--font-cairo), var(--font-jakarta), sans-serif; }
+.font-display { letter-spacing: -0.02em; }
+* { -webkit-tap-highlight-color: transparent; }
+
+/* Deep green stage behind the sidebar + rounded workspace */
+.stage { background: radial-gradient(1200px 600px at 0% 0%, #0f4535 0%, transparent 60%), radial-gradient(900px 500px at 100% 100%, #0a3a2c 0%, transparent 55%), var(--color-forest); }
+.workspace { background: var(--color-paper); }
+
+@layer components {
+.card { background: #fff; border: 1px solid var(--color-line); border-radius: 1.25rem; box-shadow: 0 1px 2px rgba(7,42,32,.04), 0 10px 30px -14px rgba(7,42,32,.12); transition: box-shadow .2s, transform .2s; }
+.hero { background: linear-gradient(135deg, #0b3a2b 0%, #0f5a41 55%, #12a06d 130%); color: #fff; border-radius: 1.25rem; box-shadow: 0 18px 40px -18px rgba(7,42,32,.55); }
+.input { width: 100%; border: 1px solid var(--color-line); background: #fff; border-radius: .8rem; padding: .62rem .85rem; font-size: .9rem; outline: none; transition: box-shadow .15s, border-color .15s; }
+.input:focus { border-color: var(--color-brand); box-shadow: 0 0 0 3px rgba(18,160,109,.18); }
+.label { display: block; font-size: .72rem; font-weight: 600; color: var(--color-muted); margin-bottom: .3rem; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; border-radius: .8rem; padding: .56rem 1rem; font-size: .875rem; font-weight: 600; transition: transform .1s, background .15s, opacity .15s, box-shadow .15s; cursor: pointer; white-space: nowrap; }
+.btn:active { transform: scale(.97); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn-primary { background: linear-gradient(180deg, #17b078, var(--color-brand-600)); color: #fff; box-shadow: 0 6px 16px -8px rgba(18,160,109,.8); }
+.btn-primary:hover:not(:disabled) { filter: brightness(1.05); }
+.btn-dark { background: var(--color-charcoal); color: #fff; }
+.btn-dark:hover:not(:disabled) { background: var(--color-charcoal-2); }
+.btn-ghost { background: #fff; border: 1px solid var(--color-line); color: var(--color-ink); }
+.btn-ghost:hover:not(:disabled) { background: #f0f5f2; border-color: #d2dfd8; }
+.btn-danger { background: #fff; border: 1px solid #f0cccb; color: var(--color-bad); }
+.tbl { width: 100%; font-size: .875rem; border-collapse: collapse; }
+.tbl th { text-align: start; font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; color: var(--color-muted); padding: .7rem 1rem; background: #f7faf8; border-bottom: 1px solid var(--color-line); font-weight: 700; white-space: nowrap; }
+.tbl td { padding: .8rem 1rem; border-bottom: 1px solid #eef3f0; vertical-align: middle; }
+.tbl tbody tr { transition: background .12s; }
+.tbl tbody tr:hover { background: #f7faf8; }
+.tbl tr:last-child td { border-bottom: 0; }
+.scroll-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: #cfdcd5; border-radius: 99px; }
+.skeleton { background: linear-gradient(90deg, #eaf0ed 25%, #f4f8f6 37%, #eaf0ed 63%); background-size: 400% 100%; animation: shimmer 1.4s ease infinite; border-radius: .8rem; }
+@keyframes shimmer { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+}
+
+@media print {
+  html, body { background: #fff !important; }
+  body * { visibility: hidden; }
+  .print-area, .print-area * { visibility: visible; }
+  .print-area { position: absolute; inset: 0; margin: 0 auto; box-shadow: none !important; border: 0 !important; }
+  .no-print { display: none !important; }
+}
